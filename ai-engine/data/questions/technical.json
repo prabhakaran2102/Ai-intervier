@@ -1,0 +1,553 @@
+[
+    {
+        "id": "q_fs_adv_1",
+        "role": "Full Stack Developer",
+        "text": "How do you handle race conditions in a distributed system with multiple concurrent users updating the same resource?",
+        "difficulty": "Hard",
+        "keywords": [
+            "optimistic locking",
+            "pessimistic locking",
+            "mutex",
+            "distributed lock",
+            "redis",
+            "zookeeper",
+            "isolation levels"
+        ],
+        "model_answer": "To handle race conditions, I would use optimistic locking (versioning) if collisions are rare, or pessimistic locking (SELECT FOR UPDATE) for high contention. In a distributed system, a distributed lock manager like Redis (Redlock) or Zookeeper is essential to ensure only one instance modifies the resource at a time. Database transaction isolation levels (like Serializable) also help ensure data integrity.",
+        "language": "General"
+    },
+    {
+        "id": "q_fs_adv_2",
+        "role": "Full Stack Developer",
+        "text": "Explain the significance of 'idempotency' in API design and how you implement it.",
+        "difficulty": "Medium",
+        "keywords": [
+            "idempotency key",
+            "retry",
+            "uuid",
+            "transactional",
+            "put vs post",
+            "reentrancy"
+        ],
+        "model_answer": "Idempotency ensures that making the same API call multiple times produces the same result, preventing duplicate actions like multiple charges. I implement it by requiring clients to send a unique 'Idempotency-Key' header. The server checks a cache (like Redis) for this key; if processed, it returns the stored response; otherwise, it processes the request and stores the result.",
+        "language": "General"
+    },
+    {
+        "id": "q_be_adv_1",
+        "role": "Backend Engineer",
+        "text": "What are the common strategies for database sharding, and how do you handle cross-shard queries?",
+        "difficulty": "Hard",
+        "keywords": [
+            "sharding key",
+            "consistent hashing",
+            "partitioning",
+            "aggregation",
+            "broadcast query"
+        ],
+        "model_answer": "Database sharding strategies include Key-based (Consistent Hashing), Range-based, and Directory-based sharding. Cross-shard queries are complex and performance-intensive; I handle them by using an aggregation service to scatter-gather results from multiple shards, or by duplicating reference data across shards (broadcasting) to minimize the need for joins.",
+        "language": "General"
+    },
+    {
+        "id": "q1",
+        "role": "Frontend Architect",
+        "text": "Explain the Virtual DOM and how React uses it to optimize rendering.",
+        "difficulty": "Medium",
+        "keywords": [
+            "reconciliation",
+            "diffing algorithm",
+            "fiber",
+            "repaint",
+            "batch updates"
+        ],
+        "model_answer": "The Virtual DOM is a lightweight memory representation of the real DOM. React uses a diffing algorithm to perform reconciliation, identifying the minimum number of changes needed. It then applies these as batch updates to the real DOM to minimize expensive layout reflows and repaints.",
+        "language": "General"
+    },
+    {
+        "id": "q2",
+        "role": "Frontend Architect",
+        "text": "What are the key differences between Server-Side Rendering (SSR) and Static Site Generation (SSG)?",
+        "difficulty": "Medium",
+        "keywords": [
+            "build time",
+            "runtime",
+            "hydration",
+            "next.js",
+            "seo",
+            "caching"
+        ],
+        "model_answer": "SSR generates HTML on every request at runtime, which is ideal for personalized or highly dynamic data. SSG generates static HTML at build time, offering superior performance and CDN caching. SSR has a slower Time to First Byte (TTFB) but fresher data, whereas SSG is extremely fast but requires a rebuild for content changes.",
+        "language": "General"
+    },
+    {
+        "id": "q3",
+        "role": "Frontend Architect",
+        "this": "How does the 'this' keyword behave in JavaScript arrow functions versus regular functions?",
+        "difficulty": "Easy",
+        "keywords": [
+            "lexical scoping",
+            "binding",
+            "prototype",
+            "context",
+            "execution"
+        ],
+        "model_answer": "Regular functions define 'this' based on how they are called (invocation context). Arrow functions do not have their own 'this' binding; instead, they lexically bind 'this' to the surrounding scope. This makes arrows ideal for callbacks where you want to maintain the parent class or function context.",
+        "language": "General"
+    },
+    {
+        "id": "q4",
+        "role": "Frontend Architect",
+        "text": "Describe the Box Model in CSS and explain 'box-sizing: border-box'.",
+        "difficulty": "Easy",
+        "keywords": [
+            "content",
+            "padding",
+            "border",
+            "margin",
+            "total width"
+        ],
+        "model_answer": "The CSS Box Model consists of content, padding, border, and margin. By default (content-box), width only applies to the content. 'box-sizing: border-box' changes this so that the width includes padding and borders, making responsive layout calculations much simpler and predictable.",
+        "language": "General"
+    },
+    {
+        "id": "q5",
+        "role": "Frontend Architect",
+        "text": "What is 'lifting state up' in React and when should you use it?",
+        "difficulty": "Medium",
+        "keywords": [
+            "props",
+            "parent component",
+            "shared state",
+            "source of truth",
+            "callback"
+        ],
+        "model_answer": "Lifting state up is a pattern where state is moved from a child component to their closest common ancestor. This should be used when multiple components need to share the same data and keep it in sync. Data flows down via props, and updates flow up via callbacks.",
+        "language": "General"
+    },
+    {
+        "id": "q6",
+        "role": "Backend Engineer",
+        "text": "What is the difference between a process and a thread in a multi-threaded application?",
+        "difficulty": "Medium",
+        "keywords": [
+            "memory",
+            "isolation",
+            "stack",
+            "context switch",
+            "shared resource"
+        ],
+        "language": "General"
+    },
+    {
+        "id": "q7",
+        "role": "Backend Engineer",
+        "text": "Explain the concept of ACID properties in Database Management Systems.",
+        "difficulty": "Medium",
+        "keywords": [
+            "atomicity",
+            "consistency",
+            "isolation",
+            "durability",
+            "transaction"
+        ],
+        "language": "General"
+    },
+    {
+        "id": "q8",
+        "role": "Backend Engineer",
+        "text": "How would you handle horizontal scaling in a Node.js application?",
+        "difficulty": "Hard",
+        "keywords": [
+            "load balancer",
+            "cluster",
+            "stateless",
+            "pm2",
+            "sticky sessions",
+            "nginx"
+        ],
+        "language": "General"
+    },
+    {
+        "id": "q9",
+        "role": "Backend Engineer",
+        "text": "Describe the difference between SQL and NoSQL databases. When would you use each?",
+        "difficulty": "Medium",
+        "keywords": [
+            "relational",
+            "normalization",
+            "schemaless",
+            "scaling",
+            "acid vs base",
+            "document"
+        ],
+        "language": "General"
+    },
+    {
+        "id": "q10",
+        "role": "Backend Engineer",
+        "text": "What is JWT (JSON Web Token) and how is it used for authentication?",
+        "difficulty": "Easy",
+        "keywords": [
+            "payload",
+            "signature",
+            "header",
+            "stateless auth",
+            "secret key",
+            "bearer"
+        ],
+        "language": "General"
+    },
+    {
+        "id": "q11",
+        "role": "Full Stack Developer",
+        "text": "Explain the concept of Cross-Origin Resource Sharing (CORS) and how to fix CORS errors.",
+        "difficulty": "Medium",
+        "keywords": [
+            "origin",
+            "headers",
+            "access-control-allow-origin",
+            "preflight",
+            "browser security",
+            "domain"
+        ],
+        "model_answer": "CORS is a browser security feature that restricts web pages from making requests to a different domain than the one that served the page. CORS errors occur when the server doesn't send the appropriate 'Access-Control-Allow-Origin' headers. To fix it, you must configure the backend to allow specific origins or use middleware (like the 'cors' package in Node.js) to handle the headers and preflight (OPTIONS) requests.",
+        "language": "General"
+    },
+    {
+        "id": "q12",
+        "role": "Full Stack Developer",
+        "text": "What is the difference between REST and GraphQL? Which one would you choose for a complex data hierarchy?",
+        "difficulty": "Medium",
+        "keywords": [
+            "endpoints",
+            "query language",
+            "over-fetching",
+            "under-fetching",
+            "schema",
+            "resolver"
+        ],
+        "model_answer": "REST uses fixed endpoints for resources, which can lead to over-fetching or under-fetching of data. GraphQL is a query language that allows clients to request exactly the data they need in a single request. For complex data hierarchies, GraphQL is often superior because it enables nested queries and avoids multiple round-trips to the server, though it requires more setup on the backend.",
+        "language": "General"
+    },
+    {
+        "id": "q13",
+        "role": "Full Stack Developer",
+        "text": "Describe the event loop in Node.js.",
+        "difficulty": "Hard",
+        "keywords": [
+            "call stack",
+            "callback queue",
+            "event queue",
+            "non-blocking",
+            "libuv",
+            "microtasks",
+            "task queue"
+        ],
+        "model_answer": "The Node.js event loop handles asynchronous operations by offloading them to the system kernel or a thread pool (via libuv) whenever possible. It consists of several phases including timers, pending callbacks, poll, check, and close callbacks. JavaScript executed in the call stack can trigger async events; when finished, the loop picks up pending tasks from the callback queue and pushes them to the stack for execution.",
+        "language": "General"
+    },
+    {
+        "id": "q14",
+        "role": "Full Stack Developer",
+        "text": "How do you optimize a web application's performance on the frontend and backend?",
+        "difficulty": "Hard",
+        "keywords": [
+            "caching",
+            "lazy loading",
+            "code splitting",
+            "minification",
+            "indexing",
+            "compression",
+            "cdn"
+        ],
+        "model_answer": "Frontend optimization involves minifying assets, using CDNs, implementing lazy loading, and code splitting (e.g., using React.lazy). On the backend, I optimize performance by using database indexing, implementing redis-based caching, enabling Gzip/Brotli compression, and ensuring efficient API response structures. Load balancing and horizontal scaling are also key for high-traffic apps.",
+        "language": "General"
+    },
+    {
+        "id": "q15",
+        "role": "Full Stack Developer",
+        "text": "Explain Redux or any state management library you have used.",
+        "difficulty": "Medium",
+        "keywords": [
+            "store",
+            "actions",
+            "reducers",
+            "dispatch",
+            "predictable state",
+            "single source of truth"
+        ],
+        "model_answer": "Redux is a predictable state management library for JavaScript apps. It centralizes application state in a single store. State updates are made by dispatching actions to pure functions called reducers, which determine the next state based on the previous state and the action. This ensures a unidirectional data flow and easier debugging.",
+        "language": "General"
+    },
+    {
+        "id": "q16",
+        "role": "DevOps & SRE Engineer",
+        "text": "What is Infrastructure as Code (IaC) and why is it important?",
+        "difficulty": "Easy",
+        "language": "General"
+    },
+    {
+        "id": "q17",
+        "role": "DevOps & SRE Engineer",
+        "text": "Explain the difference between Docker and Kubernetes.",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q18",
+        "role": "DevOps & SRE Engineer",
+        "text": "What is a CI/CD pipeline? Describe the stages of a mature pipeline.",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q19",
+        "role": "DevOps & SRE Engineer",
+        "text": "How do you handle secrets management in a cloud-native environment?",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q20",
+        "role": "DevOps & SRE Engineer",
+        "text": "Explain the concept of 'Blue-Green' deployment versus 'Canary' deployment.",
+        "difficulty": "Hard",
+        "language": "General"
+    },
+    {
+        "id": "q21",
+        "role": "Data Scientist",
+        "text": "What is the difference between supervised and unsupervised learning?",
+        "difficulty": "Easy",
+        "language": "General"
+    },
+    {
+        "id": "q22",
+        "role": "Data Scientist",
+        "text": "Explain the bias-variance tradeoff in Machine Learning.",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q23",
+        "role": "Data Scientist",
+        "text": "What is a p-value and how do you interpret it in statistical significance testing?",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q24",
+        "role": "Data Scientist",
+        "text": "Describe the difference between L1 and L2 regularization.",
+        "difficulty": "Hard",
+        "language": "General"
+    },
+    {
+        "id": "q25",
+        "role": "Data Scientist",
+        "text": "What is the purpose of a confusion matrix?",
+        "difficulty": "Easy",
+        "language": "General"
+    },
+    {
+        "id": "q26",
+        "role": "Mobile App Developer",
+        "text": "What is the difference between Native, Hybrid, and Progressive Web Apps?",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q27",
+        "role": "Mobile App Developer",
+        "text": "Explain the activity lifecycle in Android or the view controller lifecycle in iOS.",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q28",
+        "role": "Mobile App Developer",
+        "text": "How do you handle offline data storage and synchronization in mobile apps?",
+        "difficulty": "Hard",
+        "language": "General"
+    },
+    {
+        "id": "q29",
+        "role": "Mobile App Developer",
+        "text": "What are the main differences between React Native and Flutter?",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q30",
+        "role": "Mobile App Developer",
+        "text": "Describe how you would handle push notifications in a mobile application.",
+        "difficulty": "Easy",
+        "language": "General"
+    },
+    {
+        "id": "q31",
+        "role": "Cybersecurity Analyst",
+        "text": "What is the difference between symmetric and asymmetric encryption?",
+        "difficulty": "Easy",
+        "language": "General"
+    },
+    {
+        "id": "q32",
+        "role": "Cybersecurity Analyst",
+        "text": "Explain what a SQL injection is and how to prevent it.",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q33",
+        "role": "Cybersecurity Analyst",
+        "text": "What is the principle of least privilege?",
+        "difficulty": "Easy",
+        "language": "General"
+    },
+    {
+        "id": "q34",
+        "role": "Cybersecurity Analyst",
+        "text": "Describe the difference between an IDS and an IPS.",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q35",
+        "role": "Cybersecurity Analyst",
+        "text": "What is a Man-in-the-Middle (MitM) attack?",
+        "difficulty": "Easy",
+        "language": "General"
+    },
+    {
+        "id": "q36",
+        "role": "Machine Learning Engineer",
+        "text": "Explain how Backpropagation works in Neural Networks.",
+        "difficulty": "Hard",
+        "language": "General"
+    },
+    {
+        "id": "q37",
+        "role": "Machine Learning Engineer",
+        "text": "What is Gradient Descent and why is it used?",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q38",
+        "role": "Machine Learning Engineer",
+        "text": "Describe the difference between Batch, Mini-batch, and Stochastic Gradient Descent.",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q39",
+        "role": "Machine Learning Engineer",
+        "text": "What is 'overfitting' and how do you prevent it?",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q40",
+        "role": "Machine Learning Engineer",
+        "text": "Explain the concept of 'Attention' in Transformer models.",
+        "difficulty": "Hard",
+        "language": "General"
+    },
+    {
+        "id": "q41",
+        "role": "Cloud Solutions Architect",
+        "text": "What are the advantages of Serverless computing?",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q42",
+        "role": "Cloud Solutions Architect",
+        "text": "Explain the concept of 'High Availability' in a cloud infrastructure.",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q43",
+        "role": "Cloud Solutions Architect",
+        "text": "What is the difference between IaaS, PaaS, and SaaS?",
+        "difficulty": "Easy",
+        "language": "General"
+    },
+    {
+        "id": "q44",
+        "role": "Cloud Solutions Architect",
+        "text": "Describe a multi-tier architecture in the cloud.",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q45",
+        "role": "Cloud Solutions Architect",
+        "text": "How do you optimize cloud costs without sacrificing performance?",
+        "difficulty": "Hard",
+        "language": "General"
+    },
+    {
+        "id": "q46",
+        "role": "QA Automation Engineer",
+        "text": "What is the difference between Smoke testing and Regression testing?",
+        "difficulty": "Easy",
+        "language": "General"
+    },
+    {
+        "id": "q47",
+        "role": "QA Automation Engineer",
+        "text": "Explain the Test Pyramid and its levels.",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q48",
+        "role": "QA Automation Engineer",
+        "text": "What is Page Object Model (POM) in automation testing?",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q49",
+        "role": "QA Automation Engineer",
+        "text": "How do you handle flaky tests in an automation suite?",
+        "difficulty": "Hard",
+        "language": "General"
+    },
+    {
+        "id": "q50",
+        "role": "QA Automation Engineer",
+        "text": "What is the difference between TDD and BDD?",
+        "difficulty": "Medium",
+        "language": "General"
+    },
+    {
+        "id": "q_py_1",
+        "role": "Backend Engineer",
+        "text": "Explain the Global Interpreter Lock (GIL) in Python and how it affects multi-threaded programs.",
+        "difficulty": "Hard",
+        "language": "python",
+        "keywords": [
+            "GIL",
+            "parallelism",
+            "threading",
+            "concurrency",
+            "mutex"
+        ],
+        "model_answer": "The GIL is a mutex that protects access to Python objects..."
+    },
+    {
+        "id": "q_cpp_1",
+        "role": "Backend Engineer",
+        "text": "What is RAII in C++ and why is it important?",
+        "difficulty": "Medium",
+        "language": "cpp",
+        "keywords": [
+            "RAII",
+            "resource management"
+        ],
+        "model_answer": "RAII is a programming idiom where resource management is tied to object lifetime..."
+    }
+]

@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+ollama
+chromadb
+sentence-transformers
+python-dotenv
+scikit-learn
+pydantic
+numpy
+pandas

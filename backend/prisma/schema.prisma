@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  interviews Interview[]
+}
+
+model Interview {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  languages String
+  skills    String
+  jobRole   String
+  status    String   @default("IN_PROGRESS") // IN_PROGRESS, COMPLETED
+  startedAt DateTime @default(now())
+  endedAt   DateTime?
+  
+  questions Question[]
+  score     Score?
+}
+
+model Question {
+  id            String   @id @default(uuid())
+  interviewId   String
+  interview     Interview @relation(fields: [interviewId], references: [id])
+  technicalId   String?  // The ID from technical.json (e.g. "q1")
+  questionText  String
+  userAnswer    String?
+  evaluationTier String? // WRONG, PARTIAL, CORRECT
+  score         Int?
+  feedback      String?
+  difficulty    String?
+  createdAt     DateTime @default(now())
+}
+
+model Score {
+  id           String   @id @default(uuid())
+  interviewId  String   @unique
+  interview    Interview @relation(fields: [interviewId], references: [id])
+  totalScore   Int
+  wrongCount   Int
+  partialCount Int
+  correctCount Int
+  skillScores  String?    // e.g. {"Python": 80, "SQL": 60}
+  passed       Boolean
+  feedback     String?
+  createdAt    DateTime @default(now())
+}

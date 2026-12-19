@@ -1,0 +1,16 @@
+[
+    {
+        "id": "1",
+        "language": "Python",
+        "question": "What is the difference between list and tuple?",
+        "answer": "Lists are mutable, tuples are immutable.",
+        "difficulty": "Easy"
+    },
+    {
+        "id": "2",
+        "language": "Java",
+        "question": "Explain public static void main(String args[])",
+        "answer": "Public access modifier, static method, void return type...",
+        "difficulty": "Beginner"
+    }
+]
